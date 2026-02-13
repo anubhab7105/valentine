@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Adi ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{
+  background:radial-gradient(circle,#1a001f,#000);
+  color:white;
+  height:100vh;
+  overflow:hidden;
+  text-align:center;
+}
+
+.page{
+  display:none;
+  height:100vh;
+  padding:35px 20px;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+.page.active{display:flex}
+
+h2{font-size:26px;margin-bottom:15px}
+p{font-size:16px;line-height:1.7;opacity:.9}
+
+.btn-box{
+  margin-top:30px;
+  display:flex;
+  gap:20px;
+}
+
+button{
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.yes{background:#ff4d6d;color:white}
+.no{background:#c1121f;color:white}
+.next{background:#ff758f;color:white}
+
+.runaway{position:absolute}
+
+/* music button */
+#musicBtn{
+  margin-top:40px;
+  background:#ff758f;
+  color:white;
+}
+
+/* photos */
+.photo-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin:20px 0;
+}
+.photo-grid img{
+  width:100%;
+  border-radius:16px;
+  box-shadow:0 0 18px rgba(255,120,150,.6);
+}
+
+/* hearts */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:20px;
+  animation:float 6s linear forwards;
+}
+@keyframes float{
+  to{transform:translateY(-110vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <h2>Hey Adi… 🌙</h2>
+  <p>
+    Before you go ahead,<br>
+    I need to ask you something.
+  </p>
+
+  <div class="btn-box">
+    <button class="yes" onclick="go(2)">Yes ❤️</button>
+    <button class="no" onmouseenter="escape(this)" onclick="escape(this)">No 💔</button>
+  </div>
+
+  <button id="musicBtn" onclick="startMusic()">🎵 Tap to Play Song</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <h2>Some Feelings…</h2>
+  <p>
+    I don’t know when it started,<br>
+    but you slowly became my comfort.<br><br>
+    Talking to you feels easy.<br>
+    Smiling because of you feels natural.
+  </p>
+  <button class="next" onclick="go(3)">Next ➜</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <h2>More Than Words</h2>
+  <p>
+    You cross my mind<br>
+    in the quiet moments,<br>
+    in random songs,<br>
+    in little things that remind me of you.
+  </p>
+  <button class="next" onclick="go(4)">Next ➜</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+  <h2>Loving Thoughts 💗</h2>
+  <p>
+    I don’t want perfect days.<br>
+    I just want days with you.<br><br>
+    Where laughter feels lighter<br>
+    and silence feels safe.
+  </p>
+  <button class="next" onclick="go(5)">Next ➜</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+  <h2>Our Memories 💞</h2>
+  <div class="photo-grid">
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+    <img src="photo4.jpg">
+  </div>
+  <button class="next" onclick="go(6)">Next ➜</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="p6">
+  <h2>I Love You Every Day ❤️</h2>
+  <div class="photo-grid">
+    <img src="photo5.jpg">
+    <img src="photo6.jpg">
+    <img src="photoo7.jpg">
+    <img src="photo8.jpg">
+  </div>
+  <button class="next" onclick="go(7)">Next ➜</button>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page" id="p7">
+  <h2>So… 💌</h2>
+  <p>Will you be my Valentine?</p>
+
+  <div class="btn-box">
+    <button class="yes" onclick="go(8)">Yes ❤️</button>
+    <button class="no" onmouseenter="escape(this)" onclick="escape(this)">No 💔</button>
+  </div>
+</div>
+
+<!-- PAGE 8 -->
+<div class="page" id="p8">
+  <h2>It’s Always You 💖</h2>
+  <p>
+    ADI ❤️<br><br>
+    From the girl who chose you,<br>
+    quietly, deeply, sincerely.<br><br>
+    — <strong style="color:#ff758f;font-size:22px;">Anushka</strong>
+  </p>
+</div>
+
+<script>
+const pages=document.querySelectorAll(".page");
+const music=document.getElementById("music");
+const noTexts=["No","Not allowed","Try again","Still no?","Running 😈"];
+
+function go(n){
+  pages.forEach(p=>p.classList.remove("active"));
+  document.getElementById("p"+n).classList.add("active");
+}
+
+function startMusic(){
+  music.play();
+  musicBtn.innerText="🎶 Playing";
+  musicBtn.disabled=true;
+}
+
+function escape(btn){
+  btn.classList.add("runaway");
+  btn.innerText=noTexts[Math.floor(Math.random()*noTexts.length)];
+  const x=Math.random()*(window.innerWidth-btn.offsetWidth);
+  const y=Math.random()*(window.innerHeight-btn.offsetHeight);
+  btn.style.left=x+"px";
+  btn.style.top=y+"px";
+}
+
+/* floating hearts */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
